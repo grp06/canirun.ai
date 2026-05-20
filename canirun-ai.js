@@ -1564,8 +1564,14 @@ function computeGrade(score, status) {
 	return "F";
 }
 
-/** Run all scoring for a single model. */
-function scoreModel(modelSizeGB, hw, modelSizeForBonus) {
+/**
+ * Run all scoring for a single model.
+ *
+ * @param {number} modelSizeGB Memory footprint of the model, in gigabytes.
+ * @param {HardwareInfo} hw Detected hardware.
+ * @param {number} [modelSizeForBonus=modelSizeGB] Size used for score scaling.
+ */
+function scoreModel(modelSizeGB, hw, modelSizeForBonus = modelSizeGB) {
 	const status = classifyFit(modelSizeGB, hw);
 	const toksPerSec = estimateTokensPerSec(modelSizeGB, hw);
 	const memPct = estimateMemoryPercent(modelSizeGB, hw);
